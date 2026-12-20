@@ -150,7 +150,8 @@
     display:flex;flex-direction:column;min-height:0;
   }
   .panel-scroll{
-    overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+    max-width:100%;min-width:0;
     padding:54px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     scrollbar-width:thin;scrollbar-color:rgba(29,36,51,.3) transparent;
   }
@@ -161,7 +162,7 @@
   section:last-child{margin-bottom:4px}
   .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;min-height:40px}
   .sec-head h2{
-    margin:0;display:inline-block;transform:rotate(-1.4deg);
+    margin:0;display:inline-block;transform:rotate(-1.4deg);white-space:nowrap;flex:none;
     font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
     background:var(--yellow);border:2px solid var(--ink);border-radius:9px;
     padding:3px 12px;box-shadow:3px 3px 0 var(--ink);
@@ -169,11 +170,12 @@
   section:nth-of-type(2) .sec-head h2{background:#9fd8ff;transform:rotate(1.1deg)}
   section:nth-of-type(3) .sec-head h2{background:#ffb3a7;transform:rotate(-1deg)}
   section:nth-of-type(4) .sec-head h2{background:#b5e3b0;transform:rotate(1.3deg)}
-  .sec-head .sub{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;margin-left:auto;text-align:right}
+  .sec-head .sub{font-size:11.5px;color:var(--muted);font-weight:700;margin-left:auto;text-align:right;min-width:0;overflow-wrap:break-word}
 
   /* upload dropzones: taped template cards */
-  .drop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .drop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:100%}
   .drop{
+    min-width:0;max-width:100%;
     position:relative;border:2px dashed rgba(29,36,51,.45);border-radius:16px;
     padding:14px 12px 12px;background:#fffdf6;
     transition:border-color .15s,background .15s,transform .15s;
@@ -196,15 +198,16 @@
       #fdfaf0;
     display:flex;align-items:center;justify-content:center;
   }
-  .drop .thumb img{width:100%;height:100%;object-fit:contain;display:none}
+  .drop .thumb{max-width:100%}
+  .drop .thumb img{width:100%;max-width:100%;height:100%;object-fit:contain;display:none}
   .drop.filled .thumb img{display:block}
   .drop .thumb .empty-ico{color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.08em}
   .drop.filled .thumb .empty-ico{display:none}
-  .drop h3{margin:0;font-size:17px;font-weight:800;line-height:1.1}
-  .drop .meta{margin:2px 0 11px;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .drop .row{display:flex;gap:7px}
+  .drop h3{margin:0;font-size:17px;font-weight:800;line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .drop .meta{margin:2px 0 11px;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
+  .drop .row{display:flex;gap:7px;min-width:0;max-width:100%}
   .btn{
-    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
     padding:8px 10px;border-radius:12px;font-family:"Baloo 2",sans-serif;font-size:14px;font-weight:800;
     background:#fff;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);color:var(--ink);
     transition:transform .12s,box-shadow .12s,background .15s;min-height:44px;
@@ -217,8 +220,9 @@
   .note b{color:var(--ink)}
 
   /* body type: toy bricks */
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%}
   .seg button{
+    min-width:0;
     padding:13px 6px 9px;border-radius:13px;text-align:center;position:relative;
     background:#fff;border:2px solid var(--ink);box-shadow:0 4px 0 rgba(29,36,51,.85);
     transition:transform .12s,box-shadow .12s,background .15s;min-height:58px;
@@ -240,7 +244,8 @@
   .custom-obj .btn{width:100%;background:var(--paper-2)}
 
   /* skin swatches */
-  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:center;justify-items:center}
+  .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:center;justify-items:center;max-width:100%}
+  .swatches > *{min-width:0}
   .sw{
     width:100%;max-width:46px;aspect-ratio:1;height:auto;min-height:44px;border-radius:50%;border:2.5px solid var(--ink);
     padding:0;position:relative;box-shadow:2.5px 2.5px 0 rgba(29,36,51,.85);
@@ -266,8 +271,9 @@
   .skin-hex{margin-left:auto;text-align:right;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;text-transform:uppercase}
 
   /* part toggle stickers */
-  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;max-width:100%}
   .chip{
+    min-width:0;
     display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;padding:9px 14px;border-radius:999px;
     font-family:"Baloo 2",sans-serif;font-size:13.5px;font-weight:800;color:var(--ink);
     background:#fff;border:2px solid var(--ink);box-shadow:2.5px 2.5px 0 rgba(29,36,51,.85);
@@ -337,7 +343,7 @@
 
   .toast{
     position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px) rotate(-1deg);z-index:50;max-width:min(440px,90vw);
+    transform:translate(-50%,16px) rotate(-1deg);z-index:50;width:max-content;max-width:min(440px,calc(100vw - 32px));overflow-wrap:break-word;
     background:var(--ink);color:#fff8ea;border:2px solid var(--ink);border-radius:14px;
     padding:12px 18px;font-size:13px;font-weight:700;box-shadow:5px 5px 0 rgba(9,32,25,.5);
     opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;
@@ -378,8 +384,8 @@
     transition:transform .25s;
   }
   section.collapsed .sec-head .chev{transform:rotate(180deg)}
-  .sec-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease,opacity .25s,visibility 0s}
-  .sec-body > .sec-inner{overflow:hidden;min-height:0;padding:12px 8px 10px;margin:-8px -8px -6px}
+  .sec-body{display:grid;grid-template-rows:1fr;grid-template-columns:minmax(0,1fr);max-width:100%;transition:grid-template-rows .3s ease,opacity .25s,visibility 0s}
+  .sec-body > .sec-inner{overflow:hidden;min-height:0;min-width:0;max-width:calc(100% + 16px);padding:12px 8px 10px;margin:-8px -8px -6px}
   section.collapsed .sec-body{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .3s ease,opacity .25s,visibility 0s .3s}
   section.collapsed{margin-bottom:18px}
 
@@ -404,6 +410,94 @@
   .open-panel-btn:hover{transform:rotate(0) translateY(-1px)}
   .open-panel-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
   .open-panel-btn[hidden]{display:none}
+
+  /* template validation badge */
+  .tpl-badge{
+    margin:0 0 10px;padding:8px 10px;border:2px solid var(--ink);border-radius:11px;
+    font-size:11.5px;font-weight:700;line-height:1.5;white-space:pre-line;
+    min-width:0;max-width:100%;overflow-wrap:break-word;word-break:break-word;
+  }
+  .tpl-badge.ok{background:#dff3d8;color:#215c2e}
+  .tpl-badge.warn{background:#ffe3d9;color:#8a2b18;box-shadow:3px 3px 0 rgba(29,36,51,.8)}
+  /* toggle switch rows (seam / katalog) */
+  .toggle-row{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:11px 14px;border-radius:15px;background:#fff;border:2px solid var(--ink);
+    box-shadow:0 4px 0 rgba(29,36,51,.85);min-height:56px;
+    transition:transform .12s,box-shadow .12s,background .15s;
+  }
+  .toggle-row:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(29,36,51,.85)}
+  .toggle-row .t-label{font-family:"Baloo 2",sans-serif;font-size:15.5px;font-weight:800;line-height:1.15}
+  .toggle-row .t-sub{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+  .toggle-row .switch{
+    margin-left:auto;flex:none;width:56px;height:32px;border-radius:999px;position:relative;
+    background:#e8e2d2;border:2.5px solid var(--ink);transition:background .18s;
+  }
+  .toggle-row .switch::after{
+    content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--ink);transition:left .18s,background .18s;
+  }
+  .toggle-row[aria-pressed="true"]{background:#ffeef7}
+  .toggle-row[aria-pressed="true"] .switch{background:var(--teal)}
+  .toggle-row[aria-pressed="true"] .switch::after{left:25px;background:var(--yellow)}
+  .seam-legend{display:grid;gap:7px;margin-top:12px;font-size:12px;font-weight:600;color:var(--muted)}
+  .seam-legend div{display:flex;align-items:center;gap:10px}
+  .seam-legend .line-sample{flex:none;width:36px;border-top:4px dashed #ff2e88;border-radius:2px}
+  .seam-legend .line-sample.center{border-top-color:#00a8cc}
+  section{min-width:0;max-width:100%}
+  .note{overflow-wrap:break-word}
+  .toggle-row > span:first-child{min-width:0}
+  .field input{min-width:0;max-width:100%}
+  section.sec-seam .sec-head h2{background:#ff8ad8;transform:rotate(1.2deg)}
+  section.sec-katalog .sec-head h2{background:#ffd166;transform:rotate(-1.1deg)}
+  section:nth-of-type(6) .sec-head h2{background:#b5e3b0;transform:rotate(1.3deg)}
+  section:nth-of-type(7) .sec-head h2{background:#ffd6f2;transform:rotate(-1.2deg)}
+  /* katalog inputs + mini frame preview */
+  .field{margin-top:12px}
+  .field label{display:block;font-family:"Baloo 2",sans-serif;font-size:13.5px;font-weight:800;margin:0 2px 6px}
+  .field input{
+    width:100%;min-height:50px;padding:11px 14px;border-radius:13px;background:#fff;
+    border:2px solid var(--ink);box-shadow:inset 0 3px 0 rgba(29,36,51,.08);
+    font:inherit;font-size:15px;font-weight:700;color:var(--ink);
+  }
+  .field input::placeholder{color:var(--faint);font-weight:600}
+  .field input:focus{outline:3px solid var(--yellow);outline-offset:1px}
+  .kat-preview{
+    margin-top:14px;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.14) 4px, transparent 5px) 0 62%/34px 34px,
+      radial-gradient(420px 240px at 50% 18%, rgba(255,246,220,.22), transparent 62%),
+      linear-gradient(180deg,#2e7d5f,#123c30);
+    box-shadow:4px 4px 0 rgba(29,36,51,.8);padding:14px 14px 16px;min-height:150px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .kat-preview .kat-badge{
+    position:absolute;top:12px;left:12px;transform:rotate(-3deg);
+    background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:8px;
+    box-shadow:2.5px 2.5px 0 var(--ink);padding:2px 10px;
+    font-family:"Baloo 2",sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;
+  }
+  .kat-preview .kat-banner{
+    background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;
+    box-shadow:4px 4px 0 rgba(9,32,25,.55);padding:10px 14px 12px;transform:rotate(-.8deg);
+    text-align:center;
+  }
+  .kat-preview .kat-name{
+    font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .kat-preview .kat-price{
+    display:inline-block;margin-top:6px;transform:rotate(-1.5deg);
+    background:var(--yellow);border:2px solid var(--ink);border-radius:999px;
+    box-shadow:2.5px 2.5px 0 var(--ink);padding:2px 14px;
+    font-family:"Baloo 2",sans-serif;font-size:14px;font-weight:800;
+  }
+  .photo-menu .swatch.katalog{
+    background:
+      linear-gradient(180deg,transparent 58%,#fff6e3 58%),
+      radial-gradient(circle at 50% 30%, #3f9d74, #123c30 80%);
+    box-shadow:inset 0 0 0 3px #fff6e3,inset 0 0 0 5px var(--ink);
+  }
 
   @media (max-width:1023px){
     .stage{flex:1 1 auto}
@@ -441,6 +535,27 @@
     /* stage buttons float above the collapsed sheet handle */
     .stage-bottom{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
+
+  /* ---------- Final layout polish: nothing may push the panel sideways ---------- */
+  .sec-head{max-width:100%;min-width:0;min-height:44px;gap:8px}
+  .sec-head .sub,.sec-head .skin-hex{flex:1 1 auto;min-width:0;line-height:1.35;overflow-wrap:break-word}
+  .sec-head .chev{width:44px;height:44px;min-height:44px;flex:none}
+  .panel-collapse{width:44px;height:44px;min-height:44px}
+  .seg button .t,.seg button .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip{overflow:hidden}
+  .toggle-row .t-label,.toggle-row .t-sub{overflow-wrap:break-word}
+  .photo-menu button > span:last-child{min-width:0}
+  .photo-menu b,.photo-menu small{overflow-wrap:break-word}
+  @media (max-width:1023px){
+    .sec-head h2{font-size:13.5px;padding:3px 10px;letter-spacing:.04em}
+    .sec-head .sub{font-size:11px}
+    .sheet-handle .sheet-chev{width:44px;height:44px}
+    section{margin-bottom:24px}
+    section.collapsed{margin-bottom:16px}
+    .chip{font-size:13px;padding:9px 11px;gap:7px}
+    .drop{padding:13px 10px 11px}
+    .drop-grid{gap:10px}
+  }
 </style>
 </head>
 <body>
@@ -468,7 +583,7 @@
       <div class="stage-actions">
         <button type="button" class="pill-btn primary" id="btn-photo" aria-haspopup="true" aria-expanded="false">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Foto PNG
+          <span id="photo-btn-label">Foto PNG</span>
         </button>
         <button type="button" class="pill-btn" id="btn-spin" aria-pressed="false" aria-label="Putar otomatis">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -494,6 +609,10 @@
       <button type="button" data-bg="white" role="menuitem">
         <span class="swatch white"></span>
         <span><b>Putih polos</b><small>Bersih, fokus ke outfit</small></span>
+      </button>
+      <button type="button" data-bg="katalog" role="menuitem">
+        <span class="swatch katalog"></span>
+        <span><b>Mode katalog</b><small>Frame + nama + harga, siap jualan</small></span>
       </button>
     </div>
 
@@ -529,6 +648,7 @@
             </div>
             <h3>Shirt</h3>
             <p class="meta" id="meta-shirt">Belum ada template</p>
+            <p class="tpl-badge" id="badge-shirt" hidden></p>
             <div class="row">
               <button type="button" class="btn primary" id="btn-shirt">Upload</button>
               <button type="button" class="btn ghost-danger" id="btn-shirt-remove" aria-label="Hapus template shirt" hidden>
@@ -547,6 +667,7 @@
             </div>
             <h3>Pants</h3>
             <p class="meta" id="meta-pants">Belum ada template</p>
+            <p class="tpl-badge" id="badge-pants" hidden></p>
             <div class="row">
               <button type="button" class="btn primary" id="btn-pants">Upload</button>
               <button type="button" class="btn ghost-danger" id="btn-pants-remove" aria-label="Hapus template pants" hidden>
@@ -556,6 +677,45 @@
           </div>
         </div>
         <p class="note">Klik tombol di kartu atau seret file PNG ke kotaknya. Area transparan di template akan menampilkan warna kulit. File diproses di perangkat ini saja, tidak dikirim ke mana-mana.</p>
+      </section>
+
+      <section class="sec-seam">
+        <div class="sec-head"><h2>Cek Seam</h2><span class="sub">Batas depan · samping · belakang</span></div>
+        <button type="button" class="toggle-row" id="btn-seam" aria-pressed="false">
+          <span><span class="t-label">Garis panduan seam</span>
+          <span class="t-sub">Nyalakan buat lihat gambar nyambung atau putus di sambungan</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <div class="seam-legend">
+          <div><span class="line-sample"></span>Batas depan / samping / belakang + atas-bawah</div>
+          <div><span class="line-sample center"></span>Garis tengah depan &amp; belakang (buat cek simetri)</div>
+        </div>
+        <p class="note">Putar karakter dan coba pose <b>Jalan</b> — garisnya nempel di badan, jadi seam yang putus pas gerak langsung kelihatan.</p>
+      </section>
+
+      <section class="sec-katalog">
+        <div class="sec-head"><h2>Mode Katalog</h2><span class="sub">Foto siap jualan</span></div>
+        <button type="button" class="toggle-row" id="btn-katalog" aria-pressed="false">
+          <span><span class="t-label">Foto katalog</span>
+          <span class="t-sub">Kalau nyala, tombol Foto langsung bikin foto berframe</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <div class="field">
+          <label for="kat-name">Nama outfit</label>
+          <input type="text" id="kat-name" maxlength="40" placeholder="cth: Hoodie Bintang Pink" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="kat-price">Harga</label>
+          <input type="text" id="kat-price" maxlength="20" placeholder="cth: 5 (jadi 5 Robux) atau Gratis" autocomplete="off">
+        </div>
+        <div class="kat-preview" aria-hidden="true">
+          <span class="kat-badge">OUTFIT</span>
+          <div class="kat-banner">
+            <div class="kat-name" id="kat-prev-name">Outfit Baru</div>
+            <span class="kat-price" id="kat-prev-price" hidden></span>
+          </div>
+        </div>
+        <p class="note">Hasilnya PNG <b>1600×1600</b> dengan frame, nama, dan harga nempel di gambar — tinggal posting. Garis seam otomatis disembunyikan di foto katalog.</p>
       </section>
 
       <section>
@@ -645,7 +805,10 @@ var state = {
   pants:null, pantsName:"",
   parts:{ head:true, torso:true, armL:true, armR:true, legL:true, legR:true },
   spin:false,
-  pose:"stand"               // stand | idle | walk
+  pose:"stand",              // stand | idle | walk
+  seam:false,
+  katalog:false, katName:"", katPrice:"",
+  shirtInfo:null, pantsInfo:null   // {w,h,hasAlpha,alphaRatio}
 };
 var renderDirty = true;
 function requestRender(){ renderDirty = true; }
@@ -727,8 +890,43 @@ function compositeAtlas(){
   var layout = currentLayout();
   drawGarment(ctx, state.pants, layout, "pants");  // pants first…
   drawGarment(ctx, state.shirt, layout, "shirt");  // …shirt alpha-composites over it
+  if (state.seam) drawSeamGuides(ctx, layout);
   if (clothTexture) clothTexture.needsUpdate = true;
   requestRender();
+}
+
+/* Seam guides: dashed outlines of every front/side/back panel in the atlas,
+   so they sit exactly on the region boundaries on the body and follow poses.
+   Magenta = panel boundary (incl. top/bottom), cyan = front/back center. */
+function drawSeamGuides(ctx, layout){
+  var A = ATLAS[layout];
+  if (!A) return;
+  var s = ATLAS_SCALE;
+  ctx.save();
+  ctx.lineJoin = "round";
+  ["torso","armR","armL","legR","legL"].forEach(function(part){
+    ["F","B","R","L"].forEach(function(face){
+      var dst = A[part] && A[part][face];
+      if (!dst) return;
+      var x = dst[0]*s + 3, w = dst[2]*s - 6;
+      var y = (dst[1] - (dst[4]||0))*s + 3;
+      var h = (dst[3] + (dst[4]||0) + (dst[5]||0))*s - 6;
+      ctx.setLineDash([16,11]);
+      ctx.strokeStyle = "rgba(20,16,28,.92)"; ctx.lineWidth = 7;
+      ctx.strokeRect(x, y, w, h);
+      ctx.strokeStyle = "#ff2e88"; ctx.lineWidth = 3.6;
+      ctx.strokeRect(x, y, w, h);
+      if (face === "F" || face === "B"){
+        var cx = x + w/2;
+        ctx.setLineDash([10,9]);
+        ctx.strokeStyle = "rgba(20,16,28,.85)"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y+h); ctx.stroke();
+        ctx.strokeStyle = "#00d5ff"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y+h); ctx.stroke();
+      }
+    });
+  });
+  ctx.restore();
 }
 
 /* ================= OBJ parsing ================= */
@@ -1001,24 +1199,146 @@ function drawStudioBg(x, w, h){
     }
   }
 }
+function katalogName(){
+  var n = (state.katName || "").trim();
+  return n || "Outfit Baru";
+}
+function katalogPrice(){
+  var t = (state.katPrice || "").trim();
+  if (!t) return "";
+  if (/^[0-9][0-9.,]*$/.test(t)) return t + " Robux";
+  return t;
+}
+function rrPath(x, px, py, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  x.beginPath();
+  x.moveTo(px+r, py);
+  x.arcTo(px+w, py, px+w, py+h, r);
+  x.arcTo(px+w, py+h, px, py+h, r);
+  x.arcTo(px, py+h, px, py, r);
+  x.arcTo(px, py, px+w, py, r);
+  x.closePath();
+}
+function fitFont(x, text, weight, size, maxW){
+  var sz = size;
+  x.font = weight + " " + sz + 'px "Baloo 2", sans-serif';
+  while (sz > 30 && x.measureText(text).width > maxW){
+    sz -= 4;
+    x.font = weight + " " + sz + 'px "Baloo 2", sans-serif';
+  }
+  return sz;
+}
+/* Toy-block sticker frame baked into the exported katalog PNG. */
+function drawKatalogFrame(x, w, h){
+  var ink = "#1d2433", paper = "#fff6e3";
+  x.save();
+  // double frame: cream band + ink lines
+  rrPath(x, 26, 26, w-52, h-52, 54);
+  x.lineWidth = 34; x.strokeStyle = paper; x.stroke();
+  rrPath(x, 10, 10, w-20, h-20, 64);
+  x.lineWidth = 9; x.strokeStyle = ink; x.stroke();
+  rrPath(x, 46, 46, w-92, h-92, 42);
+  x.lineWidth = 6; x.strokeStyle = ink; x.stroke();
+  // brick studs in the corners
+  var studs = [[92,92,"#e8402f"],[w-92,92,"#ffc531"],[92,h-92,"#2a6fdb"],[w-92,h-92,"#0e9f8a"]];
+  studs.forEach(function(st){
+    x.beginPath(); x.arc(st[0]+5, st[1]+6, 30, 0, Math.PI*2);
+    x.fillStyle = "rgba(13,43,34,.45)"; x.fill();
+    x.beginPath(); x.arc(st[0], st[1], 30, 0, Math.PI*2);
+    x.fillStyle = st[2]; x.fill();
+    x.lineWidth = 7; x.strokeStyle = ink; x.stroke();
+    x.beginPath(); x.arc(st[0]-9, st[1]-10, 9, 0, Math.PI*2);
+    x.fillStyle = "rgba(255,255,255,.5)"; x.fill();
+  });
+  // top-left OUTFIT sticker
+  x.save();
+  x.translate(118, 150); x.rotate(-0.055);
+  x.font = '800 44px "Baloo 2", sans-serif';
+  var bw = x.measureText("OUTFIT").width + 56;
+  rrPath(x, 5, 6, bw, 74, 18); x.fillStyle = "rgba(13,43,34,.5)"; x.fill();
+  rrPath(x, 0, 0, bw, 74, 18); x.fillStyle = "#e8402f"; x.fill();
+  x.lineWidth = 7; x.strokeStyle = ink; x.stroke();
+  x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText("OUTFIT", bw/2, 40);
+  x.restore();
+  // top-right body-type sticker
+  var m = MODELS.filter(function(mm){ return mm.id === state.modelId; })[0];
+  var typeLabel = m ? (m.label + " " + m.sub).toUpperCase() : "CUSTOM";
+  x.save();
+  x.font = '800 40px "Baloo 2", sans-serif';
+  var tw = x.measureText(typeLabel).width + 52;
+  x.translate(w - 118 - tw, 150); x.rotate(0.045);
+  rrPath(x, 5, 6, tw, 70, 18); x.fillStyle = "rgba(13,43,34,.5)"; x.fill();
+  rrPath(x, 0, 0, tw, 70, 18); x.fillStyle = "#9fd8ff"; x.fill();
+  x.lineWidth = 7; x.strokeStyle = ink; x.stroke();
+  x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(typeLabel, tw/2, 38);
+  x.restore();
+  // bottom banner: outfit name + price pill
+  var price = katalogPrice();
+  var bannerW = w - 220, bannerH = price ? 216 : 168;
+  var bannerX = (w - bannerW)/2, bannerY = h - bannerH - 96;
+  x.save();
+  x.translate(w/2, bannerY + bannerH/2); x.rotate(-0.014); x.translate(-w/2, -(bannerY + bannerH/2));
+  rrPath(x, bannerX+9, bannerY+11, bannerW, bannerH, 36);
+  x.fillStyle = "rgba(13,43,34,.5)"; x.fill();
+  rrPath(x, bannerX, bannerY, bannerW, bannerH, 36);
+  x.fillStyle = paper; x.fill();
+  x.lineWidth = 8; x.strokeStyle = ink; x.stroke();
+  var name = katalogName();
+  fitFont(x, name, 800, 92, bannerW - 110);
+  x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(name, w/2, bannerY + (price ? 72 : bannerH/2 + 4));
+  if (price){
+    x.font = '800 56px "Baloo 2", sans-serif';
+    var pw = Math.min(bannerW - 80, x.measureText(price).width + 150);
+    var px = (w - pw)/2, py = bannerY + 122;
+    x.save();
+    x.translate(w/2, py + 42); x.rotate(-0.03); x.translate(-w/2, -(py + 42));
+    rrPath(x, px+6, py+7, pw, 84, 42); x.fillStyle = ink; x.fill();
+    rrPath(x, px, py, pw, 84, 42); x.fillStyle = "#ffc531"; x.fill();
+    x.lineWidth = 7; x.strokeStyle = ink; x.stroke();
+    // little diamond gem before the price
+    var gx = px + 52, gy = py + 42;
+    x.beginPath();
+    x.moveTo(gx, gy-24); x.lineTo(gx+19, gy); x.lineTo(gx, gy+24); x.lineTo(gx-19, gy);
+    x.closePath();
+    x.fillStyle = "#2a6fdb"; x.fill();
+    x.lineWidth = 5; x.strokeStyle = ink; x.stroke();
+    x.beginPath(); x.arc(gx, gy, 6, 0, Math.PI*2); x.fillStyle = "#fff6e3"; x.fill();
+    fitFont(x, price, 800, 56, pw - 130);
+    x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(price, px + pw/2 + 26, py + 45);
+    x.restore();
+  }
+  x.restore();
+  x.restore();
+}
 function capturePhoto(bg){
   if (!renderer || !current){
     toast("Karakternya belum siap, tunggu sebentar ya.");
     return;
   }
+  var katalog = bg === "katalog";
   var container = $("gl");
-  // catalog framing: square-to-4:5, whole character, current viewing angle
-  var aspect = Math.min(1, Math.max(0.8, container.clientWidth / Math.max(1, container.clientHeight)));
+  // katalog is a square 1600x1600 posting image; other photos keep the
+  // square-to-4:5 framing, whole character, current viewing angle
+  var aspect = katalog ? 1 : Math.min(1, Math.max(0.8, container.clientWidth / Math.max(1, container.clientHeight)));
   var targetW = 1600, targetH = Math.round(targetW / aspect);
   var hideShadow = bg === "transparent";
+  // katalog exports stay clean: seam guides never bake into a sales photo
+  var seamWasOn = katalog && state.seam;
+  if (seamWasOn){ state.seam = false; compositeAtlas(); }
   if (shadowBlob) shadowBlob.visible = !hideShadow;
   if (shadowCatcher) shadowCatcher.visible = !hideShadow;
   var savedPos = camera.position.clone(), savedTarget = controls.target.clone();
   var dir = savedPos.clone().sub(savedTarget);
   if (dir.lengthSq() < 0.001) dir.copy(HOME_DIR);
   dir.normalize();
-  camera.position.copy(HOME.target).addScaledVector(dir, fitDist(aspect));
-  camera.lookAt(HOME.target);
+  // katalog: pull back a touch and aim low so the character sits above the banner
+  var lookTarget = katalog ? new THREE.Vector3(0, 2.02, 0) : HOME.target;
+  camera.position.copy(lookTarget).addScaledVector(dir, fitDist(aspect) * (katalog ? 1.1 : 1));
+  camera.lookAt(lookTarget);
   renderer.setPixelRatio(1);
   renderer.setSize(targetW, targetH, false);
   camera.aspect = aspect;
@@ -1032,9 +1352,11 @@ function capturePhoto(bg){
   var out = document.createElement("canvas");
   out.width = targetW; out.height = targetH;
   var x = out.getContext("2d");
-  if (bg === "studio") drawStudioBg(x, targetW, targetH);
+  if (bg === "studio" || katalog) drawStudioBg(x, targetW, targetH);
   else if (bg === "white"){ x.fillStyle = "#ffffff"; x.fillRect(0,0,targetW,targetH); }
   x.drawImage(renderer.domElement, 0, 0, targetW, targetH);
+  if (katalog) drawKatalogFrame(x, targetW, targetH);
+  if (seamWasOn){ state.seam = true; compositeAtlas(); }
   // restore the live view exactly as it was
   if (shadowBlob) shadowBlob.visible = true;
   if (shadowCatcher) shadowCatcher.visible = true;
@@ -1042,7 +1364,8 @@ function capturePhoto(bg){
   requestRender();
   var d = new Date();
   function pad(n){ return (n < 10 ? "0" : "") + n; }
-  photoName = "outfit-" + state.modelId + "-" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) +
+  var slug = katalogName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  photoName = (katalog ? "katalog-" + (slug || "outfit") : "outfit-" + state.modelId) + "-" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) +
               "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + ".png";
   out.toBlob(function(blob){
     if (!blob){ toast("Foto gagal dibuat. Coba lagi ya."); return; }
@@ -1286,20 +1609,62 @@ function loadModel(id){
 }
 
 /* ================= Template upload ================= */
+function templateIssues(info){
+  if (!info) return [];
+  var issues = [];
+  if (info.w !== 585 || info.h !== 559)
+    issues.push("Ukuran " + info.w + "×" + info.h + " — harusnya 585×559.");
+  if (info.alphaRatio > 0.99)
+    issues.push("Hampir semua transparan — outfitnya nyaris tidak kelihatan.");
+  else if (!info.hasAlpha)
+    issues.push("Tidak ada area transparan — bagian kulit tidak akan kelihatan.");
+  return issues;
+}
 function refreshDrop(kind){
   var img = kind === "shirt" ? state.shirt : state.pants;
   var name = kind === "shirt" ? state.shirtName : state.pantsName;
+  var info = kind === "shirt" ? state.shirtInfo : state.pantsInfo;
   var drop = $("drop-" + kind);
   drop.classList.toggle("filled", !!img);
-  $("meta-" + kind).textContent = img ? name : "Belum ada template";
-  $("meta-" + kind).title = img ? name : "";
+  var meta = img ? name + (info ? " · " + info.w + "×" + info.h : "") : "Belum ada template";
+  $("meta-" + kind).textContent = meta;
+  $("meta-" + kind).title = img ? meta : "";
   $("btn-" + kind).textContent = img ? "Ganti" : "Upload";
   $("btn-" + kind + "-remove").hidden = !img;
   if (img) $("thumb-" + kind).src = img.toDataURL("image/png");
+  var badge = $("badge-" + kind);
+  if (!img || !info){ badge.hidden = true; badge.textContent = ""; return; }
+  var issues = templateIssues(info);
+  badge.hidden = false;
+  if (issues.length){
+    badge.className = "tpl-badge warn";
+    badge.textContent = "⚠ " + issues.join("\n") + "\nPreview tetap ditampilkan — perbaiki dulu sebelum upload ke Roblox.";
+  } else {
+    badge.className = "tpl-badge ok";
+    badge.textContent = "✓ Ukuran pas 585×559 · ada area transparan. Siap upload.";
+  }
 }
-function setTemplate(kind, canvas, name){
-  if (kind === "shirt"){ state.shirt = canvas; state.shirtName = name; }
-  else { state.pants = canvas; state.pantsName = name; }
+function analyzeTemplate(img){
+  var info = { w:img.naturalWidth, h:img.naturalHeight, hasAlpha:false, alphaRatio:0 };
+  try {
+    var max = 512;
+    var scale = Math.min(1, max / Math.max(info.w, info.h));
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(info.w * scale));
+    c.height = Math.max(1, Math.round(info.h * scale));
+    var cx = c.getContext("2d", { willReadFrequently:true });
+    cx.drawImage(img, 0, 0, c.width, c.height);
+    var data = cx.getImageData(0, 0, c.width, c.height).data;
+    var transparent = 0, total = c.width * c.height;
+    for (var i = 3; i < data.length; i += 4) if (data[i] < 248) transparent++;
+    info.alphaRatio = total ? transparent / total : 0;
+    info.hasAlpha = info.alphaRatio > 0.001;
+  } catch (e) { /* if pixels cannot be read, size check still applies */ }
+  return info;
+}
+function setTemplate(kind, canvas, name, info){
+  if (kind === "shirt"){ state.shirt = canvas; state.shirtName = name; state.shirtInfo = info || null; }
+  else { state.pants = canvas; state.pantsName = name; state.pantsInfo = info || null; }
   refreshDrop(kind);
   compositeAtlas();
 }
@@ -1312,14 +1677,16 @@ function loadTemplateFile(kind, file){
   var url = URL.createObjectURL(file);
   var img = new Image();
   img.onload = function(){
+    var info = analyzeTemplate(img);
     var c = document.createElement("canvas"); c.width = 585; c.height = 559;
     c.getContext("2d").drawImage(img, 0, 0, 585, 559);
     URL.revokeObjectURL(url);
-    setTemplate(kind, c, file.name);
-    if (img.naturalWidth !== 585 || img.naturalHeight !== 559)
-      toast("Template " + img.naturalWidth + "×" + img.naturalHeight + " diskalakan ke 585×559.");
+    setTemplate(kind, c, file.name, info);
+    var label = kind === "shirt" ? "Shirt" : "Pants";
+    if (templateIssues(info).length)
+      toast("⚠ " + label + " terpasang, tapi templatenya bermasalah — cek peringatan di kartunya.");
     else
-      toast((kind === "shirt" ? "Shirt" : "Pants") + " terpasang di karakter.");
+      toast("✓ " + label + " terpasang, ukuran pas 585×559.");
   };
   img.onerror = function(){
     URL.revokeObjectURL(url);
@@ -1335,7 +1702,7 @@ function wireDrop(kind){
     input.value = "";
   });
   $("btn-" + kind + "-remove").addEventListener("click", function(){
-    setTemplate(kind, null, "");
+    setTemplate(kind, null, "", null);
     toast((kind === "shirt" ? "Shirt" : "Pants") + " dilepas dari karakter.");
   });
   ["dragenter","dragover"].forEach(function(ev){
@@ -1512,6 +1879,39 @@ function init(){
   buildPartChips();
   wireDrop("shirt");
   wireDrop("pants");
+  // seam guides toggle
+  $("btn-seam").addEventListener("click", function(){
+    state.seam = !state.seam;
+    this.setAttribute("aria-pressed", String(state.seam));
+    compositeAtlas();
+    toast(state.seam
+      ? "Garis seam nyala — putar karakter buat cek sambungannya."
+      : "Garis seam dimatikan.");
+  });
+  // katalog mode: toggle + name/price inputs with live frame preview
+  function syncKatPreview(){
+    $("kat-prev-name").textContent = katalogName();
+    var price = katalogPrice();
+    $("kat-prev-price").textContent = price;
+    $("kat-prev-price").hidden = !price;
+  }
+  $("kat-name").addEventListener("input", function(){
+    state.katName = this.value;
+    syncKatPreview();
+  });
+  $("kat-price").addEventListener("input", function(){
+    state.katPrice = this.value;
+    syncKatPreview();
+  });
+  syncKatPreview();
+  $("btn-katalog").addEventListener("click", function(){
+    state.katalog = !state.katalog;
+    this.setAttribute("aria-pressed", String(state.katalog));
+    $("photo-btn-label").textContent = state.katalog ? "Foto Katalog" : "Foto PNG";
+    toast(state.katalog
+      ? "Mode katalog nyala — tombol Foto langsung bikin foto berframe."
+      : "Mode katalog mati, balik ke Foto PNG biasa.");
+  });
   // poses
   document.querySelectorAll("#seg-pose button").forEach(function(b){
     b.addEventListener("click", function(){ setPose(b.dataset.pose); });
@@ -1525,6 +1925,7 @@ function init(){
   }
   photoBtn.addEventListener("click", function(e){
     e.stopPropagation();
+    if (state.katalog){ setPhotoMenu(false); capturePhoto("katalog"); return; }
     setPhotoMenu(photoMenu.hidden);
   });
   photoMenu.addEventListener("click", function(e){ e.stopPropagation(); });
