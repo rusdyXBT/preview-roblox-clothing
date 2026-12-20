@@ -569,7 +569,7 @@
       </section>
 
       <section>
-        <div class="sec-head"><h2>Tipe Badan</h2><span class="sub" id="model-sub">Blocky · R15</span></div>
+        <div class="sec-head"><h2>Tipe Badan</h2><span class="sub" id="model-sub">Classic · R6</span></div>
         <div class="seg" id="seg-models" role="group" aria-label="Pilih tipe badan"></div>
         <div class="custom-obj">
           <button type="button" class="btn" id="btn-obj">
@@ -639,7 +639,7 @@ var PARTS = [
   { id:"legR",  label:"Kaki Kanan" }
 ];
 var state = {
-  modelId:"blocky",
+  modelId:"classic",
   skin:"#e7b98a",
   shirt:null, shirtName:"",   // canvas 585x559
   pants:null, pantsName:"",
@@ -1565,7 +1565,7 @@ function init(){
 
   refreshDrop("shirt");
   refreshDrop("pants");
-  loadModel("blocky");
+  loadModel("classic");
 
   $("btn-spin").addEventListener("click", function(){
     state.spin = !state.spin;
